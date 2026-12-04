@@ -1,0 +1,15 @@
+﻿@model ContatoModel
+@{
+    ViewData["Title"] = "Apagar Contato";
+}
+
+<div class="card shadow-lg border-0 rounded-bottom">
+    <div class="text-center">
+        <h3>Tem certeza que deseja excluir o contato (@Model.Nome)? </h3>
+    </div>
+    <br />
+    <div class="text-center">
+        <a role="button" class="btn btn-primary" asp-controller="Contato" asp-action="Index">Cancelar Exclusão</a>
+        <a role="button" class="btn btn-danger" asp-route-id="@Model.Id" asp-controller="Contato" asp-action="Apagar" >Confirmar Exclusão</a>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model LoginModel
+@{
+    Layout = "_Layout_Deslogada";
+    ViewData["Title"] = "Login";
+}
+
+<form asp-controller="Login" asp-action="Login"  >
+    <div class="mb-3">
+        <label  class="form-label">Login</label>
+        <input asp-for="Login" type="text" class="form-control">
+        @Html.ValidationMessageFor(x => x.Login)
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input asp-for="Senha" type="password" class="form-control" id="exampleInputPassword1">
+        @Html.ValidationMessageFor(x => x.Senha)
+    </div>
+
+    <p class="mb-4  mx-auto">
+        Esqueceu sua senha?
+        <a class="text-primary text-gradient" asp-action="RedefinirSenha" asp-controller="Login">Redefinir minha senha</a>
+    </p>
+
+    @if (TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger text-center" role="alert">
+            <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemErro"]
+        </div>
+    }
+    @if(TempData["MensagemSucesso"] != null)
+        {
+        <div class="alert alert-success text-center" role="alert">
+            <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemSucesso"]
+        </div>
+        }
+
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>

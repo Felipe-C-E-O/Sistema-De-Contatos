@@ -1,0 +1,31 @@
+﻿@model RedefinirSenhaModel
+@{
+    Layout = "_Layout_Deslogada";
+    ViewData["Title"] = "Redefinir Senha ";
+}
+
+<form asp-controller="Login" asp-action="EnviarLinkParaRedefinirSenha">
+    <div class="mb-3">
+        <label class="form-label">Login</label>
+        <input asp-for="Login" type="text" class="form-control">
+        @Html.ValidationMessageFor(x => x.Login)
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" type="email" class="form-control">
+        @Html.ValidationMessageFor(x => x.Email)
+    </div>
+
+   
+
+    @if (TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger text-center" role="alert">
+            <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemErro"]
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">Redefinir Senha</button>
+    <a role="button" class="btn btn-secondary" asp-action="Index" asp-controller="Login">Voltar</a>
+</form>

@@ -1,0 +1,42 @@
+﻿@model ContatoModel;
+@{
+    ViewData["Title"] = "Editar Cadastro";
+}
+<div class="text-center">
+    <h1>Editar Contato</h1>
+</div>
+
+<div class="card shadow-lg border-0 rounded-3">
+    <form asp-controller="Contato" asp-action="Editar" method="post">
+
+    
+        <div class="form-control">
+
+            <div>
+                <label class="form-label">Nome</label>
+                <!-- 2. Use asp-for para ligar com a propriedade Nome da Model -->
+                <input asp-for="Nome" type="text" class="form-control" placeholder="Digite o nome" />
+                @Html.ValidationMessageFor(x => x.Nome)
+            </div>
+            <br />
+            <div>
+                <label class="form-label">Telefone</label>
+                <!-- 3. Use asp-for para Telefone -->
+                <input asp-for="Telefone" type="text" class="form-control" placeholder="(99) 9 9999 9999" />
+                @Html.ValidationMessageFor(x => x.Telefone)
+            </div>
+            <br />
+            <div>
+                <label class="form-label">Email</label>
+                <!-- 4. Use asp-for para Email -->
+                <input asp-for="Email" type="email" class="form-control" placeholder="Exemplo@gmail.com" />
+                @Html.ValidationMessageFor(x => x.Email)
+            </div>
+            <br />
+            <button type="submit" class="btn btn-success">Salvar alterações</button>
+            <a role="button" class="btn btn-secondary" asp-action="Index" asp-controller="Contato">Voltar</a>
+        </div>
+
+    </form>
+</div>
+

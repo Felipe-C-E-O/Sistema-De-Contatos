@@ -1,0 +1,4 @@
+#Ignorar as pastas de Debug
+bin/
+obj/
+.vs/

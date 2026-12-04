@@ -1,0 +1,53 @@
+﻿@model AlterarSenhaModel;
+@{
+    
+    ViewData["Title"] = "Alterar Senha";
+}
+
+<h1 class="text-center">Alterar Senha</h1>
+
+<div class="card shadow-lg border-0 rounded-3">
+    <form asp-controller="AlterarSenha" asp-action="Alterar" method="post">
+
+    
+        <div class="form-group">
+            <div class="form-control">
+                <label>Senha Atual</label>
+                <input class="form-control" type="text" asp-for="SenhaAtual" placeholder="Digite a senha Atual" />
+                @Html.ValidationMessageFor(x => x.SenhaAtual)
+            </div>
+            <div class="form-control">
+                <label>Nova Senha</label>
+                <input class="form-control" type="text" asp-for="NovaSenha" placeholder="Digite a nova senha" />
+                @Html.ValidationMessageFor(x => x.NovaSenha)
+            </div>
+            <div class="form-control">
+                <label>Confirme a nova senha</label>
+                <input class="form-control" type="text" asp-for="ConfirmarNovaSenha" placeholder="Confirme a nova senha" />
+                @Html.ValidationMessageFor(x => x.ConfirmarNovaSenha)
+            </div>
+           
+            <br />
+            <button type="submit" class="btn btn-success">Salvar Usuario</button>
+            <a role="button" class="btn btn-secondary" asp-action="Index" asp-controller="Usuario">Voltar</a>
+        </div>
+
+    </form>
+
+    @if(TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger text-center" role="alert">
+            <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemErro"]
+        </div>
+    }
+
+    @if(TempData["MensagemSucesso"] != null)
+    {
+        <div class="alert alert-success text-center" role="alert">
+            <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemSucesso"]
+        </div>
+    }
+
+</div>

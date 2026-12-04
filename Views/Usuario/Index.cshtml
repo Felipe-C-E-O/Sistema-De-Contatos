@@ -1,0 +1,85 @@
+﻿@model List<UsuarioModel>;
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div>
+    <a role="button" class="btn btn-primary" asp-action="Criar" asp-controller="Usuario">Adicionar Novo Usuario</a>
+</div>
+
+<br />
+<div class="text-center">
+    <h1 class="display-4">
+        Listagem de Usuarios
+    </h1>
+</div>
+<br />
+
+<!-- Alertas  -->
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+        @TempData["MensagemSucesso"]
+    </div>
+}
+
+@if (TempData["MensagemErro"] != null)
+{
+    <div class="alert alert-danger text-center" role="alert">
+        <button class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+        @TempData["MensagemErro"]
+    </div>
+}
+
+<br />
+
+
+<div class="text-center card shadow border-0 rounded-4 overflow-hidden mb-4">
+    <!-- Tabela de Dados -->
+    <table class="table" id="table-usuarios">
+        <thead>
+            <!-- Cabeçario da tabela -->
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Login</th>
+                <th scope="col">Email</th>
+                <th scope="col">Perfil</th>
+                <th scope="col" >Total de Contatos</th>
+                <th scope="col">Data de cadastro</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <!-- Conteudo da Tabela -->
+        <tbody>
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var iten in Model)
+                {
+                    <tr>
+                        <th scope="row">@iten.Id</th>
+                        <td>@iten.Nome</td>
+                        <td>@iten.Login</td>
+                        <td>@iten.Email</td>
+                        <td>@(iten.Perfil == PerfilEnum.Adm ? "Administrador" : "Padrão")</td>
+                        <th class="text-center"><a class="text-center btn-success btn" href="#">@iten.Contatos.Count</a></th>
+                        <td>@iten.DataCadastro</td>
+                        <td>
+                            <div class="btn-group">
+                                <a role="button" asp-controller="Usuario" asp-action="Editar" class="btn btn-primary" asp-route-id="@iten.Id">Editar</a>
+                                <a role="button" class="btn btn-danger" asp-controller="Usuario" asp-action="ApagarConfirmacao" asp-route-id="@iten.Id">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }else
+            {
+               
+            }
+
+            
+        </tbody>
+    </table>
+</div>
